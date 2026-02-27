@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetOnGame Affiliates - MobCash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. RESET & BASE STYLES (ТЕМНАЯ ТЕМА) --- */
+        :root {
+            /* Цветовая палитра на основе скриншота */
+            --bg-main: #0B0E14;        /* Самый темный фон (body) */
+            --bg-header: #161A24;      /* Фон хедера и карточек */
+            --bg-card: #1E2330;        /* Более светлый фон для выделения */
+            
+            --text-white: #FFFFFF;     /* Основной текст */
+            --text-gray: #8A92A6;      /* Второстепенный текст */
+            
+            --accent-cyan: #00E599;    /* Фирменный бирюзовый бренда */
+            --accent-purple: #6E32F9;  /* Фиолетовый для кнопок (взял чуть ярче для темной темы) */
+            
+            --border-color: #272C3D;   /* Цвет границ */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+		html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-white);
+            -webkit-font-smoothing: antialiased;
+			overflow-x: hidden;
+			position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Кнопки общего назначения */
+        .btn-primary {
+            background-color: var(--accent-purple);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #5b28d6;
+        }
+
+        /* --- 2. HEADER STYLES --- */
+        .main-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        /* Логотип в стиле бренда */
+        .header-logo {
+            font-weight: 800;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--text-white);
+        }
+        
+        .logo-toggle-icon {
+            display: inline-block;
+            width: 32px;
+            height: 18px;
+            background: var(--accent-cyan);
+            border-radius: 20px;
+            position: relative;
+            margin: 0 2px;
+            box-shadow: 0 0 10px rgba(0, 229, 153, 0.4); /* Легкое свечение */
+        }
+        .logo-toggle-icon::after {
+            content: '';
+            position: absolute;
+            right: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: #111;
+            border-radius: 50%;
+        }
+        .logo-game-text {
+            color: var(--accent-cyan);
+        }
+
+        /* Навигация (Аффилейт ссылки) */
+        .desktop-nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        .desktop-nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+            transition: color 0.3s;
+        }
+        .desktop-nav a:hover {
+            color: var(--text-white);
+        }
+
+        /* Правая часть с кнопками входа (как на скрине) */
+        .header-auth {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .login-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-white);
+            transition: color 0.3s;
+        }
+        .login-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Бургер меню */
+        .burger-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .burger-icon {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-white);
+        }
+
+        /* Мобильное меню (Шторка) */
+        .mobile-menu-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            opacity: 0; visibility: hidden; transition: 0.3s; z-index: 998;
+        }
+        .mobile-nav {
+            position: fixed; top: 0; left: -100%; width: 280px; height: 100vh;
+            background: var(--bg-header); border-right: 1px solid var(--border-color);
+            padding: 80px 30px 30px; transition: left 0.3s ease-in-out; z-index: 999;
+            display: flex; flex-direction: column;
+        }
+        .mobile-nav.active { left: 0; }
+        .mobile-menu-overlay.active { opacity: 1; visibility: visible; }
+        body.menu-open { overflow: hidden; }
+
+        .mobile-nav ul { display: flex; flex-direction: column; gap: 25px; margin-bottom: 40px;}
+        .mobile-nav a { font-size: 16px; font-weight: 600; color: var(--text-white); }
+        .close-menu-btn {
+            position: absolute; top: 20px; right: 20px;
+            background: none; border: none; cursor: pointer;
+        }
+
+        /* Адаптив хедера */
+        @media (max-width: 992px) {
+            .desktop-nav, .login-link { display: none; }
+            .burger-btn { display: block; }
+            .header-auth { gap: 15px; }
+        }
+
+        /* --- 3. FOOTER STYLES --- */
+        .main-footer {
+            background-color: #050608; /* Черный/глубокий темный */
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 100px; /* Отступ от контента (потом можно убрать) */
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            font-size: 13px;
+            color: var(--text-gray);
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #5a6072;
+        }
+/* Начальное состояние для анимации */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Состояние после появления */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <!-- Logo -->
+            <a href="#" class="header-logo">
+                BET <span class="logo-toggle-icon"></span> <span class="logo-game-text">GAME</span>
+            </a>
+
+
+
+            <!-- Auth Buttons (Login / Register) -->
+            <div class="header-auth">
+                <button class="btn-primary">Contact Form</button>
+                
+                <!-- Burger Button -->
+                <button class="burger-btn" onclick="toggleMobileMenu()">
+                    <svg class="burger-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Overlay & Nav -->
+        <div class="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+        <nav class="mobile-nav">
+            <button class="close-menu-btn" onclick="toggleMobileMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+<button class="btn-primary">Contact Form</button>
+            </div>
+        </nav>
+    </header>
+
+
+  
+		
+		
+		<!-- ================= HERO SECTION ================= -->
+<style>
+    .hero-section {
+        padding: 80px 0 100px;
+        position: relative;
+        overflow: hidden;
+    }
+	/* Специальные настройки для анимации именно первого блока */
+.hero-section.reveal {
+    opacity: 0;
+    transform: translateY(20px); /* Уменьшаем прыжок для первого блока, чтобы было плавнее */
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out; /* Делаем чуть медленнее и "дороже" */
+}
+
+.hero-section.active {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+    /* Фоновые неоновые свечения для глубины */
+    .hero-glow-1 {
+        position: absolute; width: 400px; height: 400px;
+        background: radial-gradient(circle, rgba(110, 50, 249, 0.15) 0%, rgba(0,0,0,0) 70%);
+        top: -100px; left: -100px; z-index: 0; pointer-events: none;
+    }
+    .hero-glow-2 {
+        position: absolute; width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(0, 229, 153, 0.1) 0%, rgba(0,0,0,0) 70%);
+        bottom: -200px; right: -100px; z-index: 0; pointer-events: none;
+    }
+
+    .hero-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Левая часть - Текст */
+    .hero-content {
+        flex: 1;
+        max-width: 600px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        background: rgba(0, 229, 153, 0.1);
+        border: 1px solid rgba(0, 229, 153, 0.3);
+        color: var(--accent-cyan);
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        line-height: 1.1;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: var(--text-white);
+        letter-spacing: -1.5px;
+    }
+    
+    .hero-title span {
+    /* Делаем красивый серебристый градиент */
+    background: linear-gradient(90deg, #FFFFFF, #8A92A6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+}
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: var(--text-gray);
+        line-height: 1.6;
+        margin-bottom: 40px;
+        max-width: 500px;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .btn-large {
+        padding: 16px 32px;
+        font-size: 16px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: var(--text-white);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    /* Правая часть - Визуал */
+    .hero-visual {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    /* Вариант 2/3: Стеклянная подложка + Круглый элемент */
+    .visual-glass-card {
+        width: 380px;
+        height: 380px;
+        background: rgba(30, 35, 48, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05);
+        position: relative;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    /* Если вставишь свое видео - оно обрежется в круг */
+    .hero-video-mask {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 0 30px rgba(0, 229, 153, 0.2);
+    }
+    
+    .hero-video-mask video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* filter: contrast(1.1); Можно чуть подкрутить контраст, если видео бледное */
+    }
+
+    /* Анимация левитации */
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Адаптив */
+    @media (max-width: 992px) {
+        .hero-title { font-size: 42px; }
+        .hero-container { gap: 30px; }
+        .visual-glass-card { width: 300px; height: 300px; }
+        .hero-video-mask { width: 220px; height: 220px; }
+    }
+
+    @media (max-width: 768px) {
+        .hero-section { padding: 40px 0 60px; }
+        .hero-container { flex-direction: column; text-align: center; }
+        .hero-content { align-items: center; display: flex; flex-direction: column; }
+        .hero-title { font-size: 36px; }
+        .hero-subtitle { margin: 0 auto 30px; }
+        .hero-btns { flex-direction: column; width: 100%; }
+        .hero-btns button, .hero-btns a { width: 100%; justify-content: center; }
+        .hero-visual { order: -1; margin-bottom: 20px; } /* Визуал сверху на мобилках */
+		.hero-section.reveal {
+            transition-duration: 0.8s; 
+            transform: translateY(15px); /* Еще меньше прыжок для мобилы */
+        }
+    }
+    }
+</style>
+
+<section class="hero-section reveal">
+    <!-- Декоративные свечения на фоне -->
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="container hero-container">
+        
+        <!-- TEXT CONTENT -->
+        <div class="hero-content">
+            <div class="hero-badge">Official MobCash Partner</div>
+<h1 class="hero-title">
+    Earn as a
+    <b style="color: var(--accent-cyan);">BetOnGame</b> <span style="white-space: nowrap;">Agent</span>
+</h1>
+            <p class="hero-subtitle">
+                Join the BetOnGame agent program to make money on player deposits and withdrawals and grow your own agent network.
+            </p>
+            
+            <div class="hero-btns">
+                <button class="btn-primary btn-large">
+                    Become a cashier
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+                <button class="btn-large btn-outline">
+                    How it works
+                </button>
+            </div>
+        </div>
+
+        <!-- VISUAL CONTENT (Video/Animation Area) -->
+        <div class="hero-visual">
+            <div class="visual-glass-card">
+                
+                <!-- ВАРИАНТ 2: Контейнер для твоего MP4 видео -->
+                <!-- Он обрежет белое видео в ровный светящийся круг -->
+                <div class="hero-video-mask">
+                    
+                    <!-- РАСКОММЕНТИРУЙ этот тег video и вставь путь к файлу -->
+                    <!-- 
+                    <video autoplay loop muted playsinline>
+                        <source src="твой-путь-к-видео.mp4" type="video/mp4">
+                    </video> 
+                    -->
+
+                    <!-- ВРЕМЕННАЯ ЗАГЛУШКА (Удали, когда вставишь видео) -->
+                    <div style="width: 100%; height: 100%; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #111;">
+                        <div class="logo-toggle-icon" style="box-shadow: none; margin-bottom: 10px; width: 60px; height: 34px;">
+                            <div style="position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; background: #111; border-radius: 50%;"></div>
+                        </div>
+                        <span style="font-weight: 800; font-size: 24px;">GAME</span>
+                    </div>
+                    <!-- КОНЕЦ ЗАГЛУШКИ -->
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+		
+		
+		
+		
+		
+
+
+
+
+<!-- ================= SLANTED MARQUEE (DYNAMIC) ================= -->
+<style>
+    .marquee-container {
+        position: relative;
+        z-index: 10;
+        margin-top: -30px; /* Подтягиваем вверх к Hero */
+        overflow: hidden;
+        width: 100%;
+        padding: 20px 0; /* Место для поворота */
+    }
+
+    .dark-marquee {
+        background-color: var(--accent-cyan);
+        padding: 14px 0;
+        display: flex;
+        transform: rotate(-1.5deg); /* Наклон */
+        width: 110%; /* Запас для наклона */
+        margin-left: -5%;
+        box-shadow: 0 10px 40px rgba(0, 229, 153, 0.2);
+    }
+
+    .dark-marquee-content {
+        display: flex;
+        animation: scroll-left 25s linear infinite;
+    }
+
+    .dark-marquee-item {
+        color: #0B0E14;
+        font-size: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-right: 50px;
+        white-space: nowrap;
+    }
+
+    .dark-marquee-item::after {
+        content: '✦';
+        margin-left: 50px;
+        opacity: 0.4;
+    }
+
+    @keyframes scroll-left {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); } /* Поменял на 50% для плавности дубля */
+    }
+</style>
+<div class="marquee-container">
+<div class="dark-marquee">
+    <div class="dark-marquee-content">
+	
+        <!-- Дублируем для плавности -->
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+    </div>
+    <div class="dark-marquee-content" aria-hidden="true">
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+        <span class="dark-marquee-item">Build your agent business with BetOnGame</span>
+    </div>
+</div>
+</div>
+
+
+
+
+<!-- ================= OUR PARTNERS SECTION (SEO BLOCK) ================= -->
+<style>
+    .partners-section {
+        padding: 80px 0 60px;
+        background-color: var(--bg-main);
+        text-align: center;
+        border-bottom: 1px solid var(--border-color); /* Легкий разделитель */
+    }
+
+    .partners-title {
+        font-size: 32px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 50px;
+        color: var(--text-white);
+        letter-spacing: 2px;
+    }
+
+    .partners-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 60px;
+        opacity: 0.4;
+        filter: grayscale(1);
+        transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    /* При наведении логотипы "оживают" */
+    .partners-grid:hover {
+        opacity: 0.9;
+        filter: grayscale(0);
+    }
+
+    .partner-item {
+        /* Стиль для текстовых заглушек, пока нет картинок */
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--text-white);
+        letter-spacing: -0.5px;
+        user-select: none;
+        cursor: default;
+    }
+
+    /* Если будешь вставлять картинки, используй этот класс */
+    .partner-item img {
+        max-height: 40px;
+        width: auto;
+    }
+
+    @media (max-width: 768px) {
+        .partners-section { padding: 50px 0; }
+        .partners-title { font-size: 26px; margin-bottom: 40px; }
+        .partners-grid { gap: 30px; }
+        .partner-item { font-size: 18px; }
+    }
+</style>
+
+<section class="partners-section reveal">
+    <div class="container">
+        <!-- Заголовок строго по ТЗ -->
+        <h2 class="partners-title">Our Partners</h2>
+        
+        <div class="partners-grid">
+            <!-- Замени BRAND 1, 2... на логотипы партнеров или <img> -->
+            <div class="partner-item">PARTNER BRAND</div>
+            <div class="partner-item">GLOBAL CONNECT</div>
+            <div class="partner-item">SPORTS TECH</div>
+            <div class="partner-item">NET SOLUTION</div>
+            <div class="partner-item">BRAND NAME</div>
+            <div class="partner-item">PARTNER LOGO</div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ================= PARTNERS LOGOS (SIMPLE STYLE - Твой любимый) ================= -->
+<style>
+    .simple-partners-strip {
+        background-color: var(--bg-main);
+        padding: 50px 0 30px; /* Больше отступа сверху от Hero */
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .partners-flex {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 60px;
+        opacity: 0.4;
+        filter: grayscale(1);
+        transition: opacity 0.3s ease;
+    }
+
+    .partners-flex:hover {
+        opacity: 0.8;
+        filter: grayscale(0);
+    }
+
+    .p-logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text-white);
+        letter-spacing: -0.5px;
+    }
+
+    @media (max-width: 768px) {
+        .partners-flex { gap: 30px; }
+        .p-logo { font-size: 16px; }
+    }
+</style>
+
+<div class="simple-partners-strip">
+    <div class="container partners-flex">
+        <div class="p-logo">VISA</div>
+        <div class="p-logo">MasterCard</div>
+        <div class="p-logo">SKRILL</div>
+        <div class="p-logo">NETELLER</div>
+        <div class="p-logo">BITCOIN</div>
+        <div class="p-logo">USDT</div>
+    </div>
+</div>
+
+
+
+
+<!-- ================= ABOUT US & STATS (SEO OPTIMIZED) ================= -->
+<style>
+    .partner-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .partner-grid {
+        display: flex;
+        justify-content: space-between;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .partner-content {
+        flex: 1.2;
+        max-width: 600px;
+    }
+
+    .partner-title {
+        font-size: 40px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+        color: var(--text-white);
+    }
+
+    .partner-desc {
+        color: var(--text-gray);
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    /* --- СТИЛЬНАЯ СТАТИСТИКА --- */
+    .stats-row {
+        display: flex;
+        gap: 30px;
+        margin: 40px 0;
+        padding-top: 30px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item {
+        flex: 1;
+    }
+
+    .stat-item h3 {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--accent-cyan); /* Сделаем цифры бирюзовыми для свежести */
+        margin-bottom: 5px;
+        line-height: 1;
+        display: block;
+    }
+
+    .stat-item p {
+        font-size: 12px;
+        color: var(--text-gray);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* --- СЕТКА КАРТОЧЕК --- */
+    .features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        flex: 1;
+    }
+
+    .feature-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 10px 30px rgba(0, 229, 153, 0.1);
+    }
+
+    .feature-icon {
+        width: 44px;
+        height: 44px;
+        color: var(--accent-cyan);
+        margin-bottom: 15px;
+    }
+
+    .feature-text {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text-white);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
+    @media (max-width: 992px) {
+        .partner-grid { flex-direction: column; gap: 50px; text-align: center; }
+        .partner-content { max-width: 100%; order: 1; }
+        .features-grid { order: 2; width: 100%; }
+        .stats-row { justify-content: center; }
+    }
+
+    @media (max-width: 576px) {
+        .partner-section { padding: 60px 0; }
+        .partner-title { font-size: 30px; }
+        
+        /* Статистика на мобилках: в ряд с разделителями */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 сверху, 1 снизу или просто сеткой */
+            gap: 20px;
+            text-align: left;
+        }
+        .stat-item h3 { font-size: 28px; }
+
+        /* КАРТОЧКИ 2х2 НА МОБИЛКЕ */
+        .features-grid {
+            grid-template-columns: 1fr 1fr !important; /* Принудительно 2 колонки */
+            gap: 12px;
+        }
+        .feature-card {
+            padding: 20px 10px; /* Уменьшаем внутренние отступы, чтобы всё влезло */
+            min-height: 140px;
+            justify-content: center;
+        }
+        .feature-text { font-size: 12px; }
+        .feature-icon { width: 32px; height: 32px; margin-bottom: 10px; }
+    }
+</style>
+
+<section class="partner-section reveal">
+    <div class="container partner-grid">
+        
+        <!-- Контентная часть (SEO) -->
+        <div class="partner-content">
+            <h2 class="partner-title">About Us</h2>
+            
+            <p class="partner-desc">
+                BetOnGame is an international betting brand with over 1.5 years of industry experience. The company operates a network of betting shops across 15+ countries and keeps growing into new regions every year.
+            </p>
+            <p class="partner-desc">
+                The platform lists more than 25,000 events for players to bet on, and over 16,000 of them are available for live betting. Beyond 182 sports, players can also place bets on politics, weather, space and other global events.
+            </p>
+            <p class="partner-desc">
+                BetOnGame offers one of the most extensive selections of betting markets per event, giving players a wide choice of odds and outcomes to bet on. Agents can use this broad product range to attract players and grow their network.
+            </p>
+
+            <!-- Стильная статистика -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <h3>25k+</h3>
+                    <p>Total Events</p>
+                </div>
+                <div class="stat-item">
+                    <h3>16k+</h3>
+                    <p>Live Betting</p>
+                </div>
+                <div class="stat-item">
+                    <h3>182+</h3>
+                    <p>Sports Types</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сетка карточек (теперь 2х2 на мобилках) -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                </div>
+                <span class="feature-text">Daily<br>payments</span>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <span class="feature-text">Stable<br>job</span>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <span class="feature-text">24/7<br>support</span>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                </div>
+                <span class="feature-text">High<br>commissions</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- ================= PARTNERSHIP MODELS (NEW SEO BLOCK) ================= -->
+<style>
+    .models-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+        position: relative;
+    }
+
+    .models-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+    }
+
+    .models-title {
+        font-size: 36px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        color: var(--text-white);
+        letter-spacing: 1px;
+    }
+
+    .models-intro {
+        color: var(--text-gray);
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .models-grid {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .model-card {
+        flex: 1;
+        background-color: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Декоративный градиент на фоне карточек */
+    .model-card::after {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(0, 229, 153, 0.03) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    .model-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .model-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(110, 50, 249, 0.15);
+        color: var(--accent-purple);
+        border: 1px solid rgba(110, 50, 249, 0.3);
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .model-card-title {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: var(--text-white);
+    }
+
+    .model-card-desc {
+        font-size: 15px;
+        color: var(--text-gray);
+        line-height: 1.7;
+        margin-bottom: 30px;
+        flex-grow: 1; /* Чтобы кнопки всегда были на одном уровне */
+    }
+
+    /* Список особенностей внутри модели */
+    .model-features {
+        margin-bottom: 30px;
+        padding-top: 25px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .m-feature {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        color: var(--text-white);
+        font-weight: 500;
+    }
+
+    .m-feature svg {
+        color: var(--accent-cyan);
+        flex-shrink: 0;
+    }
+
+    .btn-model {
+        width: 100%;
+        padding: 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-align: center;
+        transition: 0.3s;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-model-primary { background: var(--accent-purple); color: white; border: none; }
+    .btn-model-outline { background: transparent; color: white; border: 1px solid var(--border-color); }
+
+    .btn-model:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    /* --- Адаптив --- */
+    @media (max-width: 992px) {
+        .models-grid { flex-direction: column; }
+        .model-card { width: 100%; padding: 40px 30px; }
+    }
+
+    @media (max-width: 576px) {
+        .models-title { font-size: 28px; }
+        .model-card-title { font-size: 24px; }
+    }
+</style>
+
+<section class="models-section reveal">
+    <div class="container">
+        
+        <!-- Заголовок и интро -->
+        <div class="models-header">
+            <h2 class="models-title">Who We Work With</h2>
+            <p class="models-intro">
+                The BetOnGame agent program includes two partnership models. Each one fits a different skill set and income goal. Here is how mobcash agents and bank transfer agents earn on the platform.
+            </p>
+        </div>
+
+        <div class="models-grid">
+            
+            <!-- Модель 1: Mobcash Agent -->
+            <div class="model-card">
+                <span class="model-badge">Individual / Master Agent</span>
+                <h3 class="model-card-title">Mobcash Agent</h3>
+                <p class="model-card-desc">
+                    It’s a system that allows you to process payment transactions from your players and earn commission using only your phone in just a few simple steps. The more your players play, the more you earn.
+                </p>
+                
+                <div class="model-features">
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Work only with your phone
+                    </div>
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Build your own agent network
+                    </div>
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Higher total commission from sub-agents
+                    </div>
+                </div>
+
+                <a href="#contacts" class="btn-model btn-model-primary">Choose Mobcash</a>
+            </div>
+
+            <!-- Модель 2: Bank Transfer Agent -->
+            <div class="model-card">
+                <span class="model-badge">Enterprise / Team</span>
+                <h3 class="model-card-title">Bank Transfer Agent</h3>
+                <p class="model-card-desc">
+                    It's a payment system that enables you to process payment transactions directly from website. It requires a dedicated team to monitor requests around the clock, and income depends on your traffic volume.
+                </p>
+
+                <div class="model-features">
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Integration with your own website
+                    </div>
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        24/7 Monitoring required
+                    </div>
+                    <div class="m-feature">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        High-volume transaction limits
+                    </div>
+                </div>
+
+                <a href="#contacts" class="btn-model btn-model-outline">Choose Bank Transfer</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- ================= PROCESS / TIMELINE SECTION ================= -->
+<style>
+    .process-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+        text-align: center;
+        position: relative;
+    }
+
+    .process-container-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .process-title {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: var(--text-white);
+        letter-spacing: -0.5px;
+    }
+
+    .process-desc {
+        color: var(--text-gray);
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 0 auto 70px;
+    }
+
+    /* Контейнер шагов */
+    .process-steps-wrapper {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    /* Горизонтальная линия на ПК */
+    .process-line-desktop {
+        position: absolute;
+        top: 35px; /* Половина высоты иконки (70px / 2) */
+        left: 15%;
+        right: 15%;
+        height: 2px;
+        background: var(--border-color);
+        z-index: 0;
+    }
+    
+    /* Добавляем "светящийся" прогресс по линии */
+    .process-line-desktop::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
+        opacity: 0.3; /* Легкая подсветка линии */
+    }
+
+    /* Отдельный шаг */
+    .process-step {
+        width: 30%;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Иконки шагов */
+    .process-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background-color: var(--bg-card);
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        color: var(--text-white);
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    /* Цветовые акценты для иконок */
+    .process-step:nth-child(2) .process-icon,
+    .process-step:nth-child(3) .process-icon {
+        border-color: rgba(0, 229, 153, 0.4);
+        color: var(--accent-cyan);
+        background-color: var(--bg-card); /* Жестко задаем плотный фон */
+    }
+    
+    .process-step:nth-child(2):hover .process-icon,
+    .process-step:nth-child(3):hover .process-icon {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(0, 229, 153, 0.2);
+        background-color: var(--bg-card); /* Оставляем плотный фон при наведении */
+        border-color: var(--accent-cyan); /* Усиливаем цвет обводки при наведении */
+    }
+
+    /* Третий шаг (Прибыль) - Фиолетовый и залитый */
+    .process-step:nth-child(4) .process-icon {
+        background-color: var(--accent-purple);
+        border-color: var(--accent-purple);
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(110, 50, 249, 0.4);
+    }
+    .process-step:nth-child(4):hover .process-icon {
+        transform: scale(1.1);
+        box-shadow: 0 15px 35px rgba(110, 50, 249, 0.6);
+    }
+
+    .process-text {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text-white);
+        font-weight: 500;
+        max-width: 240px;
+    }
+
+    /* --- АДАПТИВ (Планшеты и телефоны) --- */
+    @media (max-width: 768px) {
+        .process-section { padding: 60px 0; }
+        .process-title { font-size: 28px; }
+        .process-desc { margin-bottom: 50px; }
+
+        .process-steps-wrapper {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        /* Скрываем горизонтальную линию */
+        .process-line-desktop { display: none; }
+
+        /* Перестраиваем шаги в вертикальный список */
+        .process-step {
+            width: 100%;
+            flex-direction: row;
+            text-align: left;
+            align-items: flex-start; /* Прижимаем к верху, чтобы текст ровнялся по иконке */
+        }
+
+        .process-icon {
+            margin-bottom: 0;
+            margin-right: 20px;
+            width: 60px; /* Чуть меньше на мобилках */
+            height: 60px;
+            flex-shrink: 0;
+        }
+
+        .process-text {
+            padding-top: 10px; /* Сдвигаем текст, чтобы был по центру иконки */
+            font-size: 15px;
+            max-width: 100%;
+        }
+
+        /* Вертикальная линия МЕЖДУ шагами */
+        .process-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 60px; /* Сразу под иконкой */
+            left: 29px; /* Центр иконки (60/2 - 1px) */
+            width: 2px;
+            height: calc(100% - 20px); /* Тянем до следующей иконки минус отступ */
+            background: var(--border-color);
+            z-index: 0;
+        }
+    }
+</style>
+
+<section class="process-section reveal">
+    <div class="container">
+        <div class="process-container-inner">
+            
+            <h2 class="process-title">What does MobCash cashier do?</h2>
+            <p class="process-desc">
+                Today, BetOnGame is also an ideal platform for starting your own business. We offer you the opportunity to become our agent and start making money with us.
+            </p>
+
+            <div class="process-steps-wrapper">
+                <!-- Горизонтальная линия связи -->
+                <div class="process-line-desktop"></div>
+
+                <!-- Шаг 1 -->
+                <div class="process-step">
+                    <div class="process-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <p class="process-text">The user wants to top up their account via MobCash</p>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="process-step">
+                    <div class="process-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <p class="process-text">The cashier accepts payment (via their wallet or app)</p>
+                </div>
+
+                <!-- Шаг 3 (Прибыль) -->
+                <div class="process-step">
+                    <div class="process-icon">
+                        <!-- Иконка галочки / успешно -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <p class="process-text">The cashier receives his commission</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- ================= CALCULATOR SECTION (COMPACT) ================= -->
+<style>
+    .calc-section {
+        padding: 60px 0; /* Уменьшил отступ сверху/снизу */
+        background-color: var(--bg-main);
+    }
+
+    .calc-container-inner {
+        background-color: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 40px 30px; /* Уменьшил внутренние отступы */
+        max-width: 700px; /* Сузил весь калькулятор (было 900px) */
+        margin: 0 auto;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    .calc-title {
+        font-size: 28px; /* Уменьшил шрифт заголовка */
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: var(--text-white);
+    }
+
+    .calc-subtitle {
+        color: var(--text-gray);
+        font-size: 14px;
+        margin-bottom: 30px; /* Уменьшил отступ до ползунка */
+    }
+
+    /* Верхняя часть с ползунком */
+    .calc-interactive {
+        max-width: 500px; /* Сузил зону ползунка */
+        margin: 0 auto 30px;
+    }
+
+    .calc-value-display {
+        font-size: 36px; /* Уменьшил огромную цифру транзакций */
+        font-weight: 800;
+        color: var(--text-white);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .calc-value-display span {
+        color: var(--accent-cyan);
+    }
+
+    .calc-label {
+        font-size: 13px;
+        color: var(--text-gray);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+        margin-bottom: 25px;
+        display: block;
+    }
+
+    /* Стилизация самого Range Slider */
+    input[type=range] {
+        -webkit-appearance: none; 
+        width: 100%; 
+        background: transparent; 
+        outline: none;
+    }
+    
+    input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 6px; /* Чуть тоньше полоска */
+        cursor: pointer;
+        background: var(--border-color);
+        border-radius: 4px;
+    }
+    
+    input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 24px; /* Чуть меньше кружочек */
+        width: 24px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 4px solid var(--accent-cyan);
+        cursor: pointer;
+        margin-top: -9px; 
+        box-shadow: 0 0 10px rgba(0, 229, 153, 0.4);
+        transition: transform 0.1s;
+    }
+
+    input[type=range]::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+    }
+
+    /* Нижняя часть с результатами */
+    .calc-results {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .calc-result-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px; /* Карточки стали компактнее */
+        flex: 1;
+        max-width: 260px; /* Уменьшил ширину карточек результатов */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .result-title {
+        font-size: 13px;
+        color: var(--text-gray);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .result-value {
+        font-size: 32px; /* Уменьшил цифры денег */
+        font-weight: 800;
+        color: var(--text-white);
+    }
+
+    .result-value .currency {
+        color: var(--accent-purple);
+    }
+
+    /* Адаптив */
+    @media (max-width: 768px) {
+        .calc-container-inner { padding: 30px 20px; border-radius: 16px; border-left: none; border-right: none; }
+        .calc-title { font-size: 24px; }
+        .calc-results { flex-direction: column; align-items: center; gap: 15px; }
+        .calc-result-card { width: 100%; max-width: 100%; padding: 15px; }
+        .calc-value-display { font-size: 32px; }
+    }
+</style>
+
+<section class="calc-section reveal">
+    <div class="container">
+        <div class="calc-container-inner">
+            
+            <h2 class="calc-title">Calculate your income</h2>
+            <p class="calc-subtitle">Move the slider to see your potential earnings</p>
+
+            <!-- Интерактивная часть -->
+            <div class="calc-interactive">
+                <div class="calc-value-display">
+                    <span id="sliderValueText">20</span>
+                </div>
+                <span class="calc-label">Transactions per day</span>
+                
+                <input type="range" min="1" max="100" value="20" id="incomeSlider" oninput="updateCalculator()">
+            </div>
+
+            <!-- Результаты -->
+            <div class="calc-results">
+                <!-- День -->
+                <div class="calc-result-card">
+                    <span class="result-title">Daily income</span>
+                    <div class="result-value">
+                        ~<span id="dailyIncome">23</span><span class="currency">$</span>
+                    </div>
+                </div>
+                
+                <!-- Месяц -->
+                <div class="calc-result-card">
+                    <span class="result-title">Monthly income</span>
+                    <div class="result-value">
+                        ~<span id="monthlyIncome">1 320</span><span class="currency">$</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function updateCalculator() {
+        const slider = document.getElementById('incomeSlider');
+        const val = slider.value;
+        
+        document.getElementById('sliderValueText').innerText = val;
+
+        const ratePerTransaction = 1.15;
+        const daily = Math.round(val * ratePerTransaction);
+        const monthly = Math.round(daily * 30 * 1.9);
+
+        document.getElementById('dailyIncome').innerText = daily;
+        document.getElementById('monthlyIncome').innerText = monthly.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        
+        const min = slider.min;
+        const max = slider.max;
+        const percentage = ((val - min) / (max - min)) * 100;
+        
+        slider.style.background = `linear-gradient(to right, #00E599 0%, #00E599 ${percentage}%, #272C3D ${percentage}%, #272C3D 100%)`;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        updateCalculator();
+    });
+</script>
+
+
+
+
+
+
+
+
+
+<!-- ================= ADDITIONAL SOURCES OF INCOME (ONE LINE) ================= -->
+<style>
+    .income-sources-section {
+        padding: 80px 0;
+        background-color: var(--bg-main);
+    }
+
+    .income-sources-title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 50px;
+        color: var(--text-white);
+        letter-spacing: 1px;
+    }
+
+    /* Используем Grid для жесткой фиксации 5 колонок */
+    .income-cards-container {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr); /* Ровно 5 колонок */
+        gap: 20px;
+        width: 100%;
+    }
+
+    .income-card-item {
+        background-color: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 25px 15px; /* Чуть уменьшил падинги, чтобы текст влез */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition: all 0.3s ease;
+        min-height: 220px;
+    }
+
+    .income-card-item:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-cyan);
+        background-color: var(--bg-card);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .income-card-icon {
+        color: var(--accent-cyan);
+        margin-bottom: 15px;
+    }
+
+    .income-card-item h3 {
+        font-size: 15px; /* Уменьшил шрифт для 5 в ряд */
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-white);
+        text-transform: uppercase;
+    }
+
+    .income-card-item p {
+        font-size: 13px;
+        color: var(--text-gray);
+        line-height: 1.4;
+    }
+
+    /* --- АДАПТИВ (Планшеты и телефоны) --- */
+    @media (max-width: 1100px) {
+        /* На средних экранах включаем скролл, чтобы карточки не стали слишком узкими */
+        .income-cards-container {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding-bottom: 20px;
+        }
+        .income-cards-container::-webkit-scrollbar { display: none; }
+        .income-card-item {
+            min-width: 260px;
+            scroll-snap-align: center;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .income-sources-section { padding: 60px 0; }
+        .income-sources-title { font-size: 26px; }
+        .income-card-item { min-width: 240px; padding: 20px; }
+    }
+</style>
+
+<section class="income-sources-section reveal">
+    <div class="container">
+        <h2 class="income-sources-title">Additional sources of income</h2>
+        
+        <div class="income-cards-container">
+            <!-- 01 -->
+            <div class="income-card-item">
+                <div class="income-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h3>01. Flexible schedule</h3>
+                <p>Can be combined with your main job or studies. Work when it suits you.</p>
+            </div>
+
+            <!-- 02 -->
+            <div class="income-card-item">
+                <div class="income-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h3>02. Remote work</h3>
+                <p>All you need is a smartphone and internet access. Work from anywhere.</p>
+            </div>
+
+            <!-- 03 -->
+            <div class="income-card-item">
+                <div class="income-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+                </div>
+                <h3>03. High commission</h3>
+                <p>Get a guaranteed percentage for each transaction you process.</p>
+            </div>
+
+            <!-- 04 -->
+            <div class="income-card-item">
+                <div class="income-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <h3>04. Daily payments</h3>
+                <p>Withdraw your earned commission every day without delays.</p>
+            </div>
+
+            <!-- 05 -->
+            <div class="income-card-item">
+                <div class="income-card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+                <h3>05. Training</h3>
+                <p>Full support and professional training from the Betongame team.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ================= REGISTRATION PROCESS (3 STEPS + AFFILIATE) ================= -->
+<style>
+    .reg-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+    }
+
+    .reg-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .reg-title {
+        font-size: 36px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-white);
+        margin-bottom: 20px;
+    }
+
+    .reg-intro {
+        color: var(--text-gray);
+        font-size: 16px;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* Сетка шагов */
+    .reg-steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .reg-step-card {
+        background-color: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 40px 30px;
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+    
+    .reg-step-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 229, 153, 0.3);
+    }
+
+    .reg-step-num {
+        font-size: 48px;
+        font-weight: 900;
+        color: rgba(0, 229, 153, 0.1); /* Очень бледная цифра на фоне */
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        line-height: 1;
+    }
+
+    .reg-step-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-white);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .reg-step-title span {
+        color: var(--accent-cyan);
+    }
+
+    .reg-step-desc {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    /* Кнопки форм в первом шаге */
+    .form-links-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-form-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-white);
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-form-link:hover {
+        background: rgba(0, 229, 153, 0.1);
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+    }
+
+    /* БЛОК AFFILIATE (Внизу) */
+    .affiliate-promo-card {
+        background: linear-gradient(90deg, rgba(110, 50, 249, 0.1) 0%, rgba(0, 229, 153, 0.05) 100%);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .aff-promo-text h3 {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: var(--text-white);
+    }
+    
+    .aff-promo-text p {
+        font-size: 15px;
+        color: var(--text-gray);
+        line-height: 1.5;
+        max-width: 600px;
+    }
+
+    .btn-aff-more {
+        background-color: var(--accent-purple);
+        color: white;
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 10px 20px rgba(110, 50, 249, 0.3);
+    }
+
+    /* --- Адаптив --- */
+    @media (max-width: 992px) {
+        .reg-steps-grid { grid-template-columns: 1fr; }
+        .affiliate-promo-card { flex-direction: column; text-align: center; }
+    }
+</style>
+
+<section class="reg-section reveal">
+    <div class="container">
+        
+        <div class="reg-header">
+            <h2 class="reg-title">How to Register as a <span style="color: var(--accent-cyan);">BetOnGame</span> Agent</h2>
+            <p class="reg-intro">
+                BetOnGame agent registration takes three simple steps. The entire process is managed with a personal manager assigned to you.
+            </p>
+        </div>
+
+        <!-- Сетка 3 шага -->
+        <div class="reg-steps-grid">
+            
+            <!-- Step 1 -->
+            <div class="reg-step-card">
+                <div class="reg-step-num">01</div>
+                <h3 class="reg-step-title"><span>Step 1:</span> Submit application</h3>
+                <p class="reg-step-desc">
+                    Fill out the contact form. A personal BetOnGame manager will reach out through Telegram to verify your identity.
+                </p>
+                <div class="form-links-stack">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSd-nH-Hq_bRE6kmfsM8T7S8ij-te8DG1kt9qCKP5fBbWucX6w/viewform" target="_blank" class="btn-form-link">
+                        Mobcash Form
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdLNbDOV_G7_wTbGKAH9jLtg0EGTdXsF0SBzQHxLV3ymhh-ug/viewform?pli=1&pli=1" target="_blank" class="btn-form-link">
+                        Bank Transfer Form
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="reg-step-card">
+                <div class="reg-step-num">02</div>
+                <h3 class="reg-step-title"><span>Step 2:</span> Create account</h3>
+                <p class="reg-step-desc">
+                    Your manager will set up a dedicated agent account. Log in, complete the verification process and confirm your personal details.
+                </p>
+                <div style="font-size: 12px; color: var(--accent-cyan); font-weight: 600; text-transform: uppercase;">
+                    ✦ Verification Required
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="reg-step-card">
+                <div class="reg-step-num">03</div>
+                <h3 class="reg-step-title"><span>Step 3:</span> Fund balance</h3>
+                <p class="reg-step-desc">
+                    Deposit funds into your agent account to start processing transactions. The minimum deposit amount depends on your country.
+                </p>
+                <div style="font-size: 12px; color: var(--text-gray);">
+                    Min. amount varies by region
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+</section>
+
+
+
+
+<!-- ================= APP DOWNLOAD SECTION (SEO & DOWNLOAD) ================= -->
+<style>
+    .download-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+        position: relative;
+    }
+
+    .download-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .download-title {
+        font-size: 36px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-white);
+        margin-bottom: 20px;
+    }
+
+    /* Плашки платформ */
+    .platform-badges {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+
+    .p-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 12px 24px;
+        border-radius: 50px;
+        color: var(--text-gray);
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .p-badge svg { width: 20px; height: 20px; }
+    .p-badge:hover { border-color: var(--accent-cyan); color: var(--text-white); }
+
+    /* Контейнер для визуала и шагов */
+    .download-content {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        background: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        padding: 60px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    /* Левая часть: Шаги */
+    .download-steps {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .d-step {
+        display: flex;
+        gap: 20px;
+        position: relative;
+    }
+
+    .d-step-icon {
+        width: 44px;
+        height: 44px;
+        background: rgba(0, 229, 153, 0.1);
+        color: var(--accent-cyan);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-weight: 800;
+    }
+
+    .d-step-info h4 {
+        font-size: 18px;
+        color: var(--text-white);
+        margin-bottom: 8px;
+    }
+
+    .d-step-info p {
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.6;
+    }
+
+    .d-step-info b { color: var(--accent-purple); }
+
+    /* Правая часть: Смартфон (Визуал) */
+    .download-visual {
+        flex: 0.8;
+        display: flex;
+        justify-content: center;
+        position: relative;
+    }
+
+    .phone-mockup {
+        width: 260px;
+        height: 520px;
+        background: #000;
+        border: 8px solid #1f2330;
+        border-radius: 40px;
+        position: relative;
+        box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+    }
+    
+    .phone-screen {
+        width: 100%;
+        height: 100%;
+        border-radius: 32px;
+        overflow: hidden;
+        background: linear-gradient(180deg, var(--accent-purple) 0%, var(--bg-main) 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .phone-screen .logo-toggle-icon { margin-bottom: 20px; }
+
+    /* Финальная фраза */
+    .unlimited-earnings {
+        margin-top: 60px;
+        text-align: center;
+    }
+
+    .unlimited-earnings h3 {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text-white);
+        margin-bottom: 15px;
+    }
+
+    .unlimited-earnings p {
+        color: var(--text-gray);
+        font-size: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 992px) {
+        .download-content { flex-direction: column; padding: 40px; }
+        .download-visual { order: -1; margin-bottom: 40px; }
+        .platform-badges { flex-wrap: wrap; }
+    }
+</style>
+
+<section class="download-section reveal">
+    <div class="container">
+        
+        <div class="download-header">
+            <h2 class="download-title">BetOnGame Agent App Download</h2>
+            <div class="platform-badges">
+                <div class="p-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414C17.523 18.9161 14.6293 21.8105 11.0546 21.8105C7.48 21.8105 4.5863 18.9161 4.5863 15.3414C4.5863 11.7668 7.48 8.87241 11.0546 8.87241C11.6033 8.87241 12.1332 8.94047 12.6373 9.06872L11.583 6.95353C8.01639 7.46824 5.25301 10.5186 5.25301 14.195C5.25301 18.253 8.54483 21.5448 12.6028 21.5448C16.6608 21.5448 19.9526 18.253 19.9526 14.195C19.9526 10.6038 17.3686 7.61713 13.9458 7.0255L12.8915 9.14071C15.5401 9.69738 17.523 12.0357 17.523 15.3414Z"/></svg>
+                    Android APK
+                </div>
+                <div class="p-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.1 2.48-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.31-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.36 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                    iOS Version
+                </div>
+                <div class="p-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1V11.7H0V3.449zm0 17.102L9.75 21.9V12.3H0v8.251zM10.5 2V11.7H24V0L10.5 2zm13.5 22V12.3H10.5V22L24 24z"/></svg>
+                    Windows PC
+                </div>
+            </div>
+        </div>
+
+        <div class="download-content">
+            <!-- Steps -->
+            <div class="download-steps">
+                <div class="d-step">
+                    <div class="d-step-icon">01</div>
+                    <div class="d-step-info">
+                        <h4>Get the download link</h4>
+                        <p>After registration, your manager sends the official <b>MobCash BetOnGame apk</b> download link via Telegram. Avoid 3rd party sources.</p>
+                    </div>
+                </div>
+                <div class="d-step">
+                    <div class="d-step-icon">02</div>
+                    <div class="d-step-info">
+                        <h4>Install the MobCash app</h4>
+                        <p>Allow installation from external sources. Works on <b>Android 4.4 and above</b>. iOS and desktop versions are also available.</p>
+                    </div>
+                </div>
+                <div class="d-step">
+                    <div class="d-step-icon">03</div>
+                    <div class="d-step-info">
+                        <h4>Log in and start working</h4>
+                        <p>Enter your <b>agent login credentials</b>. Track balance, transaction history and commission stats right on the main screen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Mockup -->
+            <div class="download-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="header-logo" style="margin-bottom: 30px; transform: scale(1.5);">
+                            BET <span class="logo-toggle-icon"></span> <span class="logo-game-text">GAME</span>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 700; color: var(--accent-cyan); letter-spacing: 2px;">MOBCASH AGENT</div>
+                        <div style="margin-top: 40px; width: 80%; height: 2px; background: rgba(255,255,255,0.1);"></div>
+                        <div style="margin-top: 20px; font-size: 24px; font-weight: 800; color: #fff;">$ 2,450.00</div>
+                        <div style="font-size: 10px; color: var(--text-gray);">CURRENT BALANCE</div>
+                    </div>
+                </div>
+                <!-- Декоративное свечение за телефоном -->
+                <div style="position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(110, 50, 249, 0.2) 0%, transparent 70%); z-index: -1;"></div>
+            </div>
+        </div>
+
+        <div class="unlimited-earnings">
+            <h3>Simple Partnership and Unlimited Earnings</h3>
+            <p>Become an agent BetOnGame and earn daily with no caps on your income. Join a global brand with millions of active players in a few simple steps.</p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<!-- ================= AFFILIATE PROGRAM SECTION (FINAL MOBILE ORDER) ================= -->
+<style>
+    .aff-section {
+        padding: 60px 0;
+        background-color: #080A0F;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* На десктопе используем Grid для правильного позиционирования кнопки слева */
+    .aff-container-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-areas: 
+            "text diag"
+            "btn diag";
+        align-items: center;
+        gap: 40px 80px;
+    }
+
+    /* 1. Блок текста */
+    .aff-text-block {
+        grid-area: text;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .aff-badge-new {
+        display: inline-block;
+        padding: 6px 14px;
+        background: rgba(110, 50, 249, 0.1);
+        border: 1px solid rgba(110, 50, 249, 0.3);
+        color: var(--accent-purple);
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+        align-self: flex-start;
+    }
+
+    .aff-title-big {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        color: var(--text-white);
+    }
+
+    .aff-description {
+        font-size: 16px;
+        color: var(--text-gray);
+        line-height: 1.7;
+    }
+
+    /* 2. Блок диаграммы */
+    .aff-diag-block {
+        grid-area: diag;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 350px;
+    }
+
+    .diagram-anchor {
+        width: 380px;
+        height: 280px;
+        position: relative;
+    }
+
+    /* 3. Блок кнопки */
+    .aff-btn-block {
+        grid-area: btn;
+    }
+
+    .btn-aff-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background-color: var(--accent-purple);
+        color: white;
+        padding: 18px 45px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: 0.3s;
+        box-shadow: 0 10px 25px rgba(110, 50, 249, 0.3);
+    }
+    .btn-aff-action:hover { transform: translateY(-3px); background-color: #5b28d6; }
+
+    /* Стили узлов диаграммы */
+    .node-group { position: absolute; width: 80px; display: flex; flex-direction: column; align-items: center; z-index: 5; }
+    .node-box {
+        width: 56px; height: 56px; background-color: var(--bg-card); border: 1px solid var(--border-color);
+        border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; color: var(--text-white);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .node-label { font-size: 13px; font-weight: 600; color: var(--text-gray); white-space: nowrap; }
+    .node-cashier { top: 0; left: 0; }
+    .node-income { top: 0; right: 0; }
+    .node-affiliate { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .node-income .node-box { background-color: var(--accent-purple); border: none; box-shadow: 0 10px 25px rgba(110, 50, 249, 0.4); }
+    .node-income .node-label { color: var(--text-white); }
+    .diagram-lines-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+
+    /* --- АДАПТИВ (ПОРЯДОК: ТЕКСТ -> ДИАГРАММА -> КНОПКА) --- */
+    @media (max-width: 992px) {
+        .aff-container-grid {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            gap: 30px;
+        }
+        
+        /* Управляем порядком элементов через order */
+        .aff-text-block { order: 1; align-items: center; }
+        .aff-diag-block { order: 2; width: 100%; min-height: 300px; margin: 20px 0; }
+        .aff-btn-block { order: 3; width: 100%; }
+
+        .aff-title-big { font-size: 30px; }
+        .aff-badge-new { align-self: center; }
+        .btn-aff-action { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+        .diagram-anchor { transform: scale(0.8); }
+        .aff-section { padding: 60px 0; }
+    }
+</style>
+
+<section class="aff-section reveal">
+    <div class="container aff-container-grid">
+        
+        <!-- 1. Блок Текста -->
+        <div class="aff-text-block">
+            <span class="aff-badge-new">I want to earn more</span>
+            <h2 class="aff-title-big">Affiliate program</h2>
+            <p class="aff-description">
+                As an affiliate, you promote BetOnGame through your own traffic sources (social media, websites, channels, ads) and earn commission from the players you bring to the platform. 
+                <br><br>
+                This model is perfect for bloggers, webmasters, and marketing experts who want to scale their earnings by leveraging online traffic.
+            </p>
+        </div>
+
+        <!-- 2. Блок Диаграммы -->
+        <div class="aff-diag-block">
+            <div class="diagram-anchor">
+                <!-- SVG Линии -->
+                <svg class="diagram-lines-svg">
+                    <defs>
+                        <marker id="arr-ptr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                            <path d="M0,0 L6,3 L0,6" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                        </marker>
+                    </defs>
+                    <line x1="85" y1="28" x2="295" y2="28" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" marker-end="url(#arr-ptr)" stroke-dasharray="5 5" />
+                    <path d="M40 65 C 40 150, 60 215, 150 215" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none" marker-end="url(#arr-ptr)" />
+                    <path d="M230 215 C 320 215, 340 150, 340 65" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none" marker-end="url(#arr-ptr)" />
+                </svg>
+
+                <div class="node-group node-cashier">
+                    <div class="node-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+                    <span class="node-label">Cashier</span>
+                </div>
+                <div class="node-group node-income">
+                    <div class="node-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                    <span class="node-label">Income</span>
+                </div>
+                <div class="node-group node-affiliate">
+                    <div class="node-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                    <span class="node-label">Affiliate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Блок Кнопки -->
+        <div class="aff-btn-block">
+            <a href="#contacts" class="btn-aff-action">
+                Become an Affiliate Partner
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- ================= PREMIUM DARK REVIEWS SECTION ================= -->
+<style>
+    .reviews-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+        overflow: hidden;
+    }
+
+    .reviews-header {
+        text-align: center;
+        margin-bottom: 60px;
+        padding: 0 20px;
+    }
+
+    .reviews-title {
+        font-size: 38px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-white);
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+    }
+    
+    .reviews-subtitle {
+        color: var(--text-gray);
+        font-size: 16px;
+    }
+
+    /* Контейнер для скролла с отступами от краев экрана */
+    .reviews-scroll-container {
+        padding: 0 40px 60px; /* 40px — это отступ от краев экрана */
+    }
+
+    .reviews-flex-wrapper {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        padding: 20px 10px;
+        scroll-snap-type: x mandatory;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .reviews-flex-wrapper::-webkit-scrollbar { display: none; }
+
+    /* КАРТОЧКА: ПРЕМИУМ СТИЛЬ */
+    .review-card {
+        background: linear-gradient(145deg, rgba(30, 35, 48, 0.9) 0%, rgba(15, 17, 24, 0.9) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 24px;
+        padding: 40px;
+        min-width: 360px;
+        max-width: 360px;
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        overflow: hidden;
+    }
+
+    /* Декоративная иконка цитаты на фоне */
+    .review-card::before {
+        content: '“';
+        position: absolute;
+        top: -20px;
+        right: 20px;
+        font-size: 150px;
+        font-family: serif;
+        color: rgba(0, 229, 153, 0.03);
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    /* Световой блик при наведении */
+    .review-card::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at top left, rgba(0, 229, 153, 0.05), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .review-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(0, 229, 153, 0.4);
+        box-shadow: 0 30px 60px rgba(0, 229, 153, 0.1);
+    }
+    .review-card:hover::after { opacity: 1; }
+
+    .review-user {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .user-flag-circle {
+        width: 44px;
+        height: 44px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .user-info .user-name {
+        display: block;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--text-white);
+        margin-bottom: 2px;
+    }
+
+    .user-info .user-status {
+        font-size: 12px;
+        color: var(--accent-cyan);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .review-income-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(110, 50, 249, 0.1);
+        border: 1px solid rgba(110, 50, 249, 0.2);
+        padding: 8px 16px;
+        border-radius: 30px;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .review-income-badge span { color: var(--text-gray); font-size: 13px; }
+    .review-income-badge b { color: var(--accent-purple); font-size: 18px; }
+
+    .review-text {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        position: relative;
+        z-index: 2;
+        font-weight: 400;
+    }
+
+    /* Индикатор скролла снизу */
+    .scroll-indicator {
+        width: 100px;
+        height: 2px;
+        background: var(--border-color);
+        margin: 0 auto;
+        position: relative;
+        border-radius: 2px;
+    }
+    .scroll-progress {
+        position: absolute;
+        top: 0; left: 0;
+        width: 30%;
+        height: 100%;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 10px var(--accent-cyan);
+        border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .reviews-section { padding: 60px 0; }
+        .reviews-scroll-container { padding: 0 20px 40px; }
+        .review-card { min-width: 300px; padding: 30px; }
+        .reviews-title { font-size: 28px; }
+    }
+</style>
+
+<section class="reviews-section reveal">
+    <div class="reviews-header">
+        <h2 class="reviews-title">Community Reviews</h2>
+        <p class="reviews-subtitle">Real stories from our global network of cashiers</p>
+    </div>
+
+    <div class="reviews-scroll-container">
+        <div class="reviews-flex-wrapper">
+            
+            <!-- Card 1 -->
+            <div class="review-card">
+                <div class="review-user">
+                    <div class="user-flag-circle">🇮🇳</div>
+                    <div class="user-info">
+                        <span class="user-name">Daniel Sharma</span>
+                        <span class="user-status">Verified Agent</span>
+                    </div>
+                </div>
+                <div class="review-income-badge">
+                    <span>Avg. Income:</span> <b>1 500 $</b>
+                </div>
+                <p class="review-text">
+                    "Transitioning to BetOnGame as a cashier was seamless. The interface is intuitive, and having daily payouts changed my financial planning completely."
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="review-card">
+                <div class="review-user">
+                    <div class="user-flag-circle">🇧🇷</div>
+                    <div class="user-info">
+                        <span class="user-name">Ricardo Santos</span>
+                        <span class="user-status">Senior Cashier</span>
+                    </div>
+                </div>
+                <div class="review-income-badge">
+                    <span>Avg. Income:</span> <b>2 100 $</b>
+                </div>
+                <p class="review-text">
+                    "I love the flexibility. I can manage transactions while traveling. The affiliate program is a huge bonus that adds up significantly every month."
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="review-card">
+                <div class="review-user">
+                    <div class="user-flag-circle">🇳🇬</div>
+                    <div class="user-info">
+                        <span class="user-name">Samuel Okoro</span>
+                        <span class="user-status">MobCash Partner</span>
+                    </div>
+                </div>
+                <div class="review-income-badge">
+                    <span>Avg. Income:</span> <b>1 250 $</b>
+                </div>
+                <p class="review-text">
+                    "Reliability is key in this business. BetOnGame has never missed a payment. The support team is also very responsive whenever I have questions."
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="review-card">
+                <div class="review-user">
+                    <div class="user-flag-circle">🇮🇩</div>
+                    <div class="user-info">
+                        <span class="user-name">Budi Hartono</span>
+                        <span class="user-status">Top Performer</span>
+                    </div>
+                </div>
+                <div class="review-income-badge">
+                    <span>Avg. Income:</span> <b>1 800 $</b>
+                </div>
+                <p class="review-text">
+                    "The best part is the training provided. I had zero experience in betting solutions, but the guides made it easy to start earning from day one."
+                </p>
+            </div>
+
+        </div>
+        
+        <!-- Декоративный индикатор -->
+        <div class="scroll-indicator">
+            <div class="scroll-progress"></div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ================= FAQ SECTION ================= -->
+<style>
+    .faq-section {
+        padding: 60px 0;
+        background-color: var(--bg-main);
+    }
+
+    .faq-container-inner {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .faq-title {
+        font-size: 32px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 50px;
+        color: var(--text-white);
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 30px;
+    }
+
+    .faq-item {
+        border-bottom: 1px solid var(--border-color);
+        padding: 25px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .faq-question-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .faq-question-text {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--text-white);
+        transition: color 0.3s ease;
+    }
+
+    /* Иконка Плюса */
+    .faq-status-icon {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--border-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    /* Рисуем плюс через псевдоэлементы для плавной анимации */
+    .faq-status-icon::before,
+    .faq-status-icon::after {
+        content: '';
+        position: absolute;
+        background-color: var(--text-white);
+        transition: all 0.3s ease;
+    }
+    /* Горизонтальная палочка */
+    .faq-status-icon::before { width: 12px; height: 2px; }
+    /* Вертикальная палочка */
+    .faq-status-icon::after { width: 2px; height: 12px; }
+
+    /* Ответ (скрыт по умолчанию) */
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+    }
+
+    .faq-answer p {
+        padding-top: 20px;
+        color: var(--text-gray);
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 90%;
+    }
+
+    /* --- СОСТОЯНИЕ ОТКРЫТОГО ПУНКТА --- */
+    .faq-item.active .faq-question-text {
+        color: var(--accent-cyan);
+    }
+
+    .faq-item.active .faq-status-icon {
+        border-color: var(--accent-cyan);
+        background-color: rgba(0, 229, 153, 0.1);
+        transform: rotate(180deg);
+    }
+
+    .faq-item.active .faq-status-icon::before,
+    .faq-item.active .faq-status-icon::after {
+        background-color: var(--accent-cyan);
+    }
+
+    /* Поворачиваем вертикальную палочку, чтобы остался только минус */
+    .faq-item.active .faq-status-icon::after {
+        transform: rotate(90deg);
+        opacity: 0;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 300px; /* Достаточно для текста */
+        opacity: 1;
+        padding-bottom: 10px;
+    }
+
+    /* Наведение */
+    .faq-item:hover .faq-question-text { color: var(--accent-cyan); }
+    .faq-item:hover .faq-status-icon { border-color: var(--accent-cyan); }
+
+    /* Блок "Не нашли ответ" */
+    .faq-footer {
+        margin-top: 60px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 40px;
+        border-radius: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .faq-footer-text h3 { font-size: 22px; margin-bottom: 8px; }
+    .faq-footer-text p { color: var(--text-gray); font-size: 14px; }
+
+    .faq-footer-btns { display: flex; gap: 15px; }
+    
+    .btn-tg {
+        background-color: var(--accent-purple);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: flex; align-items: center; gap: 8px;
+        transition: 0.3s;
+    }
+    .btn-email {
+        background: transparent;
+        color: var(--text-white);
+        border: 1px solid var(--border-color);
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn-tg:hover { background-color: #5b28d6; transform: translateY(-2px); }
+    .btn-email:hover { border-color: var(--text-white); }
+
+    @media (max-width: 768px) {
+        .faq-footer { flex-direction: column; text-align: center; padding: 30px 20px; }
+        .faq-footer-btns { flex-direction: column; width: 100%; }
+        .btn-tg, .btn-email { width: 100%; justify-content: center; }
+        .faq-question-text { font-size: 16px; }
+    }
+</style>
+
+<!-- ================= FAQ SECTION (SEO CONTENT UPDATED) ================= -->
+<section class="faq-section reveal">
+    <div class="container">
+        <div class="faq-container-inner">
+            
+            <h2 class="faq-title">FAQ</h2>
+
+            <div class="faq-list">
+                
+                <!-- Item 1: Countries -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">What countries can become BetOnGame agents?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>BetOnGame works with agents all around the world. Your personal manager will confirm availability, local requirements and commission conditions for your country during registration.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Withdraw -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">How do I withdraw my commission?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can request your commission payout on demand once it is available in your balance. The exact payout methods, limits and processing times depend on your region, and your personal manager will share all withdrawal options during onboarding.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Devices -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">What devices do I need to work as an agent?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You only need a smartphone with internet access to work as a BetOnGame agent from anywhere in the world. A desktop or laptop is optional but helpful if you manage a larger network or run a Bank Transfer (Ewallet) setup.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Dual role -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">Can I work as both an agent and an affiliate partner?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. You can process cash transactions as a Mobcash or Bank Transfer agent and at the same time drive online traffic as an affiliate partner, earning commission from three sources.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Fees -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">Is there any joining fee or hidden charges?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>There may be an initial setup or joining fee depending on your country. This prepayment activates your agent traffic and sets your working limit. Once players’ total deposits reach this limit, your traffic is automatically paused until a new prepayment is made and your limit is renewed.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Approval time -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">How long does it take to approve my application?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>In most cases, full registration and verification take from a few hours up to one business day, depending on how fast you provide the requested documents and details.</p>
+                    </div>
+                </div>
+
+                <!-- Item 7: Support -->
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question-row">
+                        <span class="faq-question-text">What support do I get from BetOnGame?</span>
+                        <div class="faq-status-icon"></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Every agent works with a personal manager who helps with registration, technical questions and day‑to‑day operations. You also get access to official guides, updates and support through Telegram.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer FAQ remains the same -->
+            <div class="faq-footer">
+                <div class="faq-footer-text">
+                    <h3>Still have questions?</h3>
+                    <p>Our support team is always ready to help you 24/7</p>
+                </div>
+                <div class="faq-footer-btns">
+                    <a href="https://t.me/твой_логин" target="_blank" class="btn-tg">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        Telegram
+                    </a>
+                    <a href="mailto:support@betongame.com" class="btn-email">Email support</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= FINAL CTA SECTION (NO FORM) ================= -->
+<style>
+    .cta-final-section {
+        padding: 120px 0;
+        background-color: var(--bg-main);
+        position: relative;
+        text-align: center;
+    }
+
+    /* Декоративное свечение за кнопкой */
+    .cta-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(110, 50, 249, 0.1) 0%, transparent 70%);
+        z-index: 0;
+    }
+
+    .cta-card {
+        background-color: var(--bg-header);
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        padding: 80px 40px;
+        max-width: 850px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+        overflow: hidden;
+    }
+
+    /* Фоновый паттерн (сетка) для стиля */
+    .cta-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.1;
+        z-index: -1;
+    }
+
+    .cta-title {
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+    }
+
+    .cta-desc {
+        color: var(--text-gray);
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto 40px;
+    }
+
+    /* ОГРОМНАЯ КНОПКА */
+    .btn-google-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        background-color: var(--accent-purple);
+        color: white;
+        padding: 20px 50px;
+        border-radius: 14px;
+        font-size: 18px;
+        font-weight: 700;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 35px rgba(110, 50, 249, 0.4);
+    }
+
+    .btn-google-form:hover {
+        transform: scale(1.05) translateY(-5px);
+        background-color: #5b28d6;
+        box-shadow: 0 20px 45px rgba(110, 50, 249, 0.6);
+    }
+
+    .btn-google-form svg {
+        transition: transform 0.3s;
+    }
+    .btn-google-form:hover svg {
+        transform: translateX(5px);
+    }
+
+    /* Ссылки на поддержку снизу */
+    .cta-support {
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .sup-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-gray);
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s;
+    }
+    .sup-link:hover { color: var(--accent-cyan); }
+    .sup-link svg { color: var(--accent-cyan); }
+
+    @media (max-width: 768px) {
+        .cta-card { padding: 60px 20px; border-radius: 20px; border-left: none; border-right: none; }
+        .cta-title { font-size: 30px; }
+        .cta-desc { font-size: 16px; }
+        .btn-google-form { width: 100%; justify-content: center; padding: 18px; font-size: 16px; }
+        .cta-support { flex-direction: column; gap: 15px; align-items: center; }
+    }
+</style>
+
+<section class="cta-final-section reveal">
+    <div class="cta-glow"></div>
+    
+    <div class="container">
+        <div class="cta-card">
+            
+            <h2 class="cta-title">Ready to <span style="color: var(--accent-cyan);">start earning?</span></h2>
+            <p class="cta-desc">
+                Join our global network of cashiers today. Click the button below to fill out the application form and our manager will contact you shortly.
+            </p>
+
+            <a href="ССЫЛКА_НА_ТВОЮ_ГУГЛ_ФОРМУ" target="_blank" class="btn-google-form">
+                Apply via Google Form
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+
+            <!-- Быстрый саппорт -->
+            <div class="cta-support">
+                <a href="#" class="sup-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    Telegram Support
+                </a>
+                <a href="#" class="sup-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Email Us
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="main-footer">
+        <div class="container footer-inner">
+            
+            <div class="footer-top">
+                <a href="#" class="header-logo">
+                    BET <span class="logo-toggle-icon"></span> <span class="logo-game-text">GAME</span>
+                </a>
+                <div style="color: var(--text-gray); font-size: 14px; max-width: 300px; text-align: right;">
+                    Official MobCash Affiliate Program
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2025 BetOnGame. All rights reserved.
+                </div>
+                <nav class="footer-nav">
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Contacts</a>
+                </nav>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.querySelector('.mobile-nav');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            const body = document.body;
+
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        }
+    </script>
+	
+	
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Создаем "наблюдателя"
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Если блок появился в поле зрения хотя бы на 10%
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Перестаем наблюдать за этим блоком после того, как он появился
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            // Настройка: когда блок считается видимым
+            // 0.1 означает, что достаточно 10% видимости блока для старта анимации
+            threshold: 0.1,
+            // Дополнительный отступ снизу, чтобы блоки начинали проявляться чуть раньше
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        // Находим все блоки с классом reveal и запускаем наблюдение
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach(el => observer.observe(el));
+    });
+
+    // Твоя функция для меню (оставь ее)
+    function toggleMobileMenu() {
+        const nav = document.querySelector('.mobile-nav');
+        const overlay = document.querySelector('.mobile-menu-overlay');
+        const body = document.body;
+        nav.classList.toggle('active');
+        overlay.classList.toggle('active');
+        body.classList.toggle('menu-open');
+    }
+</script>
+</body>
+</html>
